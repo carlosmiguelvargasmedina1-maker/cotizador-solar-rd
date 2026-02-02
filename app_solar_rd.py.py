@@ -8,8 +8,8 @@ import base64
 def calcular_factura_rd(tipo, kwh, kw_demanda=0):
     cargos_fijos = {"BTS1": 137.25, "BTS2": 245.50, "BTD": 650.00, "MTD": 1250.00}
     if tipo == "BTS1":
-        if kwh <= 200: energia = kwh * 7.35
-        elif kwh <= 300: energia = (200 * 7.35) + ((kwh - 200) * 10.22)
+        if kwh <= 200: energia = kwh * 6.05
+        elif kwh <= 301: energia = (200 * 6.05) + ((kwh - 200) * 8.59)
         else: energia = (200 * 7.35) + (100 * 10.22) + ((kwh - 300) * 14.15)
         return energia + cargos_fijos["BTS1"]
     elif tipo == "BTS2":
@@ -90,4 +90,5 @@ if st.button("ANALIZAR Y GENERAR"):
         data=pdf_bytes,
         file_name=f"Cotizacion_{cliente}.pdf",
         mime="application/pdf"
+
     )
